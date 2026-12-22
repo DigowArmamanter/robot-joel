@@ -11,6 +11,13 @@ class TestPID(unittest.TestCase):
         pid.update(2, 0, 0.5)
         self.assertAlmostEqual(pid.update(2, 0, 0.5), 2.0)
 
+    def test_anti_windup(self):
+        pid = PID(0.0, ki=1.0, limit=1.0)
+        for _ in range(100):
+            out = pid.update(10, 0, 0.1)
+        self.assertAlmostEqual(out, 1.0)
+        self.assertAlmostEqual(pid.integral, 1.0)
+
 
 if __name__ == "__main__":
     unittest.main()
